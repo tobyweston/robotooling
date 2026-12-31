@@ -36,7 +36,8 @@ img {
 pre {
     display: block;
     font: normal normal 87.5%/1.71428571em monospace, sans-serif;
-    margin: 1.71428571em
+    margin: 1.71428571em;
+    overflow-x: auto
 }
 
 h1, h2, h3, h4, h5, h6 {

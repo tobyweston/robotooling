@@ -27,11 +27,14 @@
 <h1>Debian</h1>
 
 <p>The <a href="/debian">Debian</a> repository has the <a href="https://tobyweston.github.io/temperature-machine/">temperature-machine</a>,
-    for 32-bit Raspberry Pi OS. To use it, add this line to <code>/etc/apt/sources.list</code>:
+    for 32-bit Raspberry Pi OS. To use it, add the <a href="/temperature-machine.asc">signing key</a> and the repository:
 </p>
-<pre><code>deb http://robotooling.com/debian stable temperature-machine</code></pre>
-<p>The <a href="https://tobyweston.github.io/temperature-machine/">temperature-machine site</a> has the full instructions,
-    including how to add the signing key (<code>00258F48226612AE</code>).
+<pre><code>sudo mkdir -p /etc/apt/keyrings
+sudo wget -O /etc/apt/keyrings/temperature-machine.asc https://robotooling.com/temperature-machine.asc
+echo "deb [signed-by=/etc/apt/keyrings/temperature-machine.asc] http://robotooling.com/debian stable temperature-machine" | sudo tee /etc/apt/sources.list.d/temperature-machine.list
+sudo apt-get update</code></pre>
+<p>The <a href="https://tobyweston.github.io/temperature-machine/">temperature-machine site</a> has the full instructions.
+    The key's fingerprint is <code>39E273602C8E7CE30DDDC32700258F48226612AE</code>.
 </p>
 
 <h1>Maven</h1>

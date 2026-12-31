@@ -8,6 +8,7 @@ It's published by GitHub Pages as soon as it's pushed, usually within a minute o
 | File | What it does |
 |---|---|
 | `index.html` | The home page, edited by hand |
+| `temperature-machine.asc` | The public key for the Debian repository. See [Signing](#signing) |
 | `update.sh` | Commits changes to `maven/` and `debian/`, refreshes the folder listings, and **pushes to the live site** |
 | `update-directory-indeces.sh` | Rewrites the folder listings (every `index.html` under `maven/` and `debian/`) |
 | `update-nexus-index.sh` | Not used any more. See [the Maven index](#the-maven-index) |
@@ -84,6 +85,12 @@ Releases after 2.2.1 need two packages in the repository: `temperature-machine` 
 
 The packages are signed with key `00258F48226612AE`. Releases have to keep using it, as it's the one people have added.
 Check that you have the private half with `gpg --list-secret-keys 00258F48226612AE`.
+
+The public half is `temperature-machine.asc`, which people download when they set up the repository (the steps are on the
+home page). It's kept outside `debian/` because a release replaces that whole folder. It was exported with:
+
+    gpg --armor --export 39E273602C8E7CE30DDDC32700258F48226612AE > temperature-machine.asc
+
 The older address isn't signed (it has no `Release` file), so it only works with `trusted=yes`.
 
 ### Checking a release
