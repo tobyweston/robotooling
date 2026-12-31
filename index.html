@@ -18,16 +18,27 @@
 <h1>bad.robot Repositories</h1>
 
 <p>Maven and debian repositories for some random projects.</p>
-<p>
+<ul>
 <li>Maven <a href="/maven">repository</a></li>
-<li>Debian <a href="/debian">repository</a> (home to the <a href="http://temperature-machine.com">temperature-machine</a>)
+<li>Debian <a href="/debian">repository</a> (home to the <a href="https://tobyweston.github.io/temperature-machine/">temperature-machine</a>)
 </li>
+</ul>
+
+<h1>Debian</h1>
+
+<p>The <a href="/debian">Debian</a> repository has the <a href="https://tobyweston.github.io/temperature-machine/">temperature-machine</a>,
+    for 32-bit Raspberry Pi OS. To use it, add this line to <code>/etc/apt/sources.list</code>:
+</p>
+<pre><code>deb http://robotooling.com/debian stable temperature-machine</code></pre>
+<p>The <a href="https://tobyweston.github.io/temperature-machine/">temperature-machine site</a> has the full instructions,
+    including how to add the signing key (<code>00258F48226612AE</code>).
 </p>
 
 <h1>Maven</h1>
 
-<p>The <a href="/maven">Maven</a> repository contains a set of simple tools to make life a bit easier. All available to Maven via the. These are getting old now and were
-    occasionally blogged about at <a href="http://baddotrobot.com">bad.robot</a>.
+<p>The <a href="/maven">Maven</a> repository contains a set of simple tools to make life a bit easier. These are getting old now and were
+    occasionally blogged about at <a href="https://baddotrobot.com">bad.robot</a>. To use them, add <code>https://robotooling.com/maven/</code>
+    as a repository in your build.
 </p>
 <p>A summary of a few below:</p>
 <h2>bad.robot.simple-http</h2>
@@ -54,9 +65,6 @@
 
 <p>A way of collecting Concordion tests in one or more 'overview' style pages. Show the overall results and the list of
     tests in one place, grouped however you like.
-</p>
-<p>See the <a href="http://badrobot.googlecode.com/svn/trunk/bad.robot/concordion-ant-task/manual/Overview.html"
-             >manual</a>
 </p>
 <h2>bad.robot.simple-excel</h2>
 
